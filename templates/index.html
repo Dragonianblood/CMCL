@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combat Masters Competitive League</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html, body { height: 100%; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background-color: #1a1a1a; color: #ffffff; }
+        .logo-gradient { background: linear-gradient(to right, #60a5fa, #3b82f6, #1d4ed8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .parallax-container { height: 120vh; overflow-x: hidden; overflow-y: auto; perspective: 2px; scroll-behavior: smooth; }
+        .parallax-layer { position: absolute; top: 0; right: 0; bottom: 0; left: 0; transform-origin: center center; z-index: -1; }
+        .parallax-base { transform: translateZ(0); }
+        .parallax-background { transform: translateZ(-1px) scale(2); background-size: cover; background-position: center center; }
+        .content-layer { position: relative; transform: translateZ(0); background-color: #1a1a1a; z-index: 1; }
+        @keyframes pulse-live { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .animate-pulse-live { animation: pulse-live 1.5s infinite; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.8s ease-out; }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <div class="parallax-container">
+        <header class="bg-black/80 pt-8">
+            <div class="container mx-auto text-center px-4 py-1">
+                <img src="{{ url_for('serve_asset', filename='logo.png') }}" alt="CMCL Logo" class="mx-auto h-28 sm:h-32 md:h-40">
+            </div>
+            <nav class="bg-gray-950/40 mt-8 py-4 backdrop-blur-md">
+                <ul class="flex justify-center space-x-8 sm:space-x-12 text-2xl font-semibold text-white-700">
+                    <li class="group">
+                        <a href="#" class="transition-all duration-300">Home</a>
+                        <div class="h-0.5 bg-blue-500 transition-all duration-300"></div>
+                    </li>
+                    <li class="group">
+                        <a href="{{ url_for('tournaments') }}" class="transition-all duration-300">Tournaments</a>
+                        <div class="h-0.5 bg-transparent group-hover:bg-blue-500 transition-all duration-300"></div>
+                    </li>
+                    <li class="group">
+                        <a href="{{ url_for('teams') }}" class="transition-all duration-300">Teams</a>
+                        <div class="h-0.5 bg-transparent group-hover:bg-blue-500 transition-all duration-300"></div>
+                    </li>
+                    <li class="group">
+                        <a href="#" class="transition-all duration-300">News</a>
+                        <div class="h-0.5 bg-transparent group-hover:bg-blue-500 transition-all duration-300"></div>
+                    </li>
+                    <li class="group">
+                        <a href="#" class="transition-all duration-300">Media</a>
+                        <div class="h-0.5 bg-transparent group-hover:bg-blue-500 transition-all duration-300"></div>
+                    </li>
+                    <li class="group">
+                        <a href="#" class="transition-all duration-300">Sign Up / Login</a>
+                        <div class="h-0.5 bg-transparent group-hover:bg-red-500 transition-all duration-300"></div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="parallax-layer parallax-background" style="background-image: url('{{ url_for('serve_asset', filename='mainbg.png') }}');"></div>
+
+        <main class="relative h-[50vh] sm:h-[60vh] md:h-[80vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-black opacity-30"></div>
+            <button id="prev-btn" class="absolute left-4 z-20 p-4 transition-transform hover:scale-110">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+            </button>
+            <div class="text-center z-10 p-4 rounded-xl relative max-w-4xl mx-auto w-full">
+                <div class="absolute inset-0 bg-gray-900/50 backdrop-blur-sm rounded-xl" style="mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);"></div>
+                <div id="event-box" class="relative z-20 animate-fade-in">
+                    <p class="uppercase text-sm sm:text-base font-semibold text-white" id="event-subtitle">UPCOMING TOURNAMENT:</p>
+                    <h2 class="text-3xl sm:text-5xl md:text-7xl font-extrabold uppercase mt-2">
+                        <span id="event-title-part1" class="text-red-500">FIRESTORM</span>
+                        <span id="event-title-part2" class="text-blue-500"> SHOWDOWN</span>
+                    </h2>
+                    <div id="countdown" class="text-xl sm:text-2xl md:text-3xl font-bold mt-4 tracking-widest text-white">
+                        2 DAYS 14 HRS 32 MIN
+                    </div>
+                </div>
+            </div>
+            <button id="next-btn" class="absolute right-4 z-20 p-4 transition-transform hover:scale-110">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-white drop-shadow-lg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+            </button>
+        </main>
+
+        <div class="content-layer bg-gray-950 text-gray-300">
+            <section class="container mx-auto px-4 py-16">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                    <div class="col-span-1 p-6 rounded-lg bg-gray-900 shadow-xl">
+                        <h3 class="pb-3 uppercase font-semibold text-lg sm:text-xl mb-4 text-center text-blue-500">Live Streams</h3>
+                        <div class="space-y-6">
+                            <div class="bg-gray-800 rounded-lg overflow-hidden relative shadow-lg">
+                                <img src="https://placehold.co/400x225/4b5563/ffffff?text=Live+Stream" alt="Live Stream" class="w-full">
+                                <div class="absolute top-2 left-2 text-xs font-semibold px-2 py-1 rounded-full bg-black bg-opacity-70">PyoH</div>
+                                <div class="absolute top-2 right-2 text-xs font-bold px-2 py-0.5 rounded-sm bg-red-600 animate-pulse-live">LIVE NOW</div>
+                                <div class="p-3 flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <img src="https://placehold.co/32x32/1a202c/ffffff?text=P" alt="PyoH profile" class="w-8 h-8 rounded-full border-2 border-blue-500">
+                                        <div>
+                                            <p class="text-sm font-bold">PyoH on Inferno</p>
+                                            <p class="text-xs text-gray-400">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg> 125K
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-1 text-sm text-red-500 font-bold">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 4v-4H4a2 2 0 01-2-2V5z" /></svg>
+                                        <span class="text-xs">G5M</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-800 rounded-lg overflow-hidden relative shadow-lg">
+                                <img src="https://placehold.co/400x225/4b5563/ffffff?text=Live+Stream" alt="Live Stream" class="w-full">
+                                <div class="absolute top-2 left-2 text-xs font-semibold px-2 py-1 rounded-full bg-black bg-opacity-70">Tgergits</div>
+                                <div class="absolute top-2 right-2 text-xs font-bold px-2 py-0.5 rounded-sm bg-gray-500">LATE VIEW</div>
+                                <div class="p-3 flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <img src="https://placehold.co/32x32/1a202c/ffffff?text=T" alt="Tgergits profile" class="w-8 h-8 rounded-full border-2 border-red-500">
+                                        <div>
+                                            <p class="text-sm font-bold">Tgergits is live CMCL</p>
+                                            <p class="text-xs text-gray-400">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 inline-block" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg> 32K
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-1 text-sm text-red-500 font-bold">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 4v-4H4a2 2 0 01-2-2V5z" /></svg>
+                                        <span class="text-xs">G5M</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-1 p-6 rounded-lg bg-gray-900 shadow-xl">
+                        <h3 class="pb-3 uppercase font-semibold text-lg sm:text-xl mb-4 text-center text-red-500">Featured Matches</h3>
+                        <div class="flex items-center justify-around space-x-4">
+                            <div class="flex flex-col items-center">
+                                <div class="rounded-lg px-6 py-8 shadow-lg relative overflow-hidden border-2 border-blue-800 p-1 ring-2 ring-blue-500 ring-offset-2 ring-offset-gray-900" style="background-image: url('{{ url_for('serve_asset', filename='SRT.png') }}'); background-size: cover; background-position: center;">
+                                    <div class="absolute inset-0 bg-blue-800 opacity-30"></div>
+                                    <div class="flex flex-col items-center relative z-10 w-16 h-16"></div>
+                                </div>
+                                <div class="mt-4 text-center">
+                                    <p class="text-sm font-bold text-white">Team</p>
+                                    <p class="text-lg text-blue-300 font-bold">Supremisy</p>
+                                </div>
+                            </div>
+                            <div class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-gray-600">VS</div>
+                            <div class="flex flex-col items-center">
+                                <div class="rounded-lg px-6 py-8 shadow-lg relative overflow-hidden border-2 border-red-800 p-1 ring-2 ring-red-500 ring-offset-2 ring-offset-gray-900" style="background-image: url('{{ url_for('serve_asset', filename='EXT.png') }}'); background-size: cover; background-position: center;">
+                                    <div class="absolute inset-0 bg-red-800 opacity-30"></div>
+                                    <div class="flex flex-col items-center relative z-10 w-16 h-16"></div>
+                                </div>
+                                <div class="mt-4 text-center">
+                                    <p class="text-sm font-bold text-white">Team</p>
+                                    <p class="text-lg text-red-300 font-bold">Extremity</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-8 flex justify-center space-x-4">
+                        <a href="#" class="w-full text-center py-3 rounded-lg bg-gradient-to-r from-blue-900 to-red-900 hover:from-blue-900 hover:to-red-900 transition-colors duration-600 font-bold text-white">More Information</a>
+                        </div>
+                    </div>
+
+                    <div class="col-span-1 p-6 rounded-lg bg-gray-900 shadow-xl">
+                        <h3 class="pb-3 uppercase font-semibold text-lg sm:text-xl mb-4 text-center text-blue-500">News & Updates</h3>
+                        <div class="bg-gray-800 rounded-lg p-6 shadow-lg">
+                            <ul class="space-y-3">
+                                <li class="border-b border-gray-700 pb-2"><a href="#" class="text-sm sm:text-base hover:text-blue-400 transition-colors duration-200">CMCL GENERAL ANNOUNCEMENTS</a></li>
+                                <li class="border-b border-gray-700 pb-2"><a href="#" class="text-sm sm:text-base hover:text-blue-400 transition-colors duration-200">WELCOME TO THE STAFF TEAM</a></li>
+                                <li class="border-b border-gray-700 pb-2"><a href="#" class="text-sm sm:text-base hover:text-blue-400 transition-colors duration-200">META AND RULESET CHANGES</a></li>
+                                <li class="border-b border-gray-700 pb-2"><a href="#" class="text-sm sm:text-base hover:text-blue-400 transition-colors duration-200">NEWLY REGISTERED CMCL TEAMS</a></li>
+                                <li><a href="#" class="text-sm sm:text-base hover:text-blue-400 transition-colors duration-200">LATEST TOURNAMENT WINNERS ANNOUNCED</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="bg-gray-950 py-8">
+                <div class="container mx-auto text-center text-lg text-gray-400">
+                    &copy; 2025 CMCL. ALL RIGHTS RESERVED.
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        const events = {{ events|tojson }};
+
+        let currentEventIndex = 0;
+        let autoRotateInterval;
+        let countdownInterval;
+
+        const eventBox = document.getElementById('event-box');
+        const subtitleEl = document.getElementById('event-subtitle');
+        const title1El = document.getElementById('event-title-part1');
+        const title2El = document.getElementById('event-title-part2');
+        const countdownEl = document.getElementById('countdown');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        function updateCountdown(targetDate) {
+            clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    clearInterval(countdownInterval);
+                    countdownEl.innerHTML = "TOURNAMENT IS LIVE!";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownEl.innerHTML = `${days} DAYS ${hours} HRS ${minutes} MIN ${seconds} SEC`;
+            }, 1000);
+        }
+
+        function updateEventDisplay() {
+            eventBox.classList.remove('animate-fade-in');
+            setTimeout(() => {
+                const event = events[currentEventIndex];
+                subtitleEl.textContent = event.subtitle;
+                title1El.textContent = event.title1;
+                title2El.textContent = event.title2;
+                title1El.className = `${event.title1_color}`;
+                title2El.className = `${event.title2_color}`;
+
+                // Get the countdown values from the event object
+                const days = event.days;
+                const hours = event.hours;
+                const minutes = event.minutes;
+
+                countdownEl.innerHTML = `${days} DAYS ${hours} HRS ${minutes} MIN`;
+
+                eventBox.classList.add('animate-fade-in');
+            }, 1);
+        }
+
+        function rotateEvent(direction) {
+            clearInterval(autoRotateInterval);
+            currentEventIndex = (currentEventIndex + direction + events.length) % events.length;
+            updateEventDisplay();
+            startAutoRotate();
+        }
+
+        function startAutoRotate() {
+            autoRotateInterval = setInterval(() => {
+                currentEventIndex = (currentEventIndex + 1) % events.length;
+                updateEventDisplay();
+            }, 7000);
+        }
+
+        prevBtn.addEventListener('click', () => rotateEvent(-1));
+        nextBtn.addEventListener('click', () => rotateEvent(1));
+
+        window.onload = function() {
+            updateEventDisplay();
+            startAutoRotate();
+        };
+    </script>
+</body>
+</html>

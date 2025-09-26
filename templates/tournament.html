@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMCL Tournaments</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        html, body { height: 100%; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background-color: #1a1a1a; color: #ffffff; }
+        .logo-gradient { background: linear-gradient(to right, #60a5fa, #3b82f6, #1d4ed8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .parallax-container { height: 120vh; overflow-x: hidden; overflow-y: auto; perspective: 2px; scroll-behavior: smooth; }
+        .parallax-layer { position: absolute; top: 0; right: 0; bottom: 0; left: 0; transform-origin: center center; z-index: -1; }
+        .parallax-base { transform: translateZ(0); }
+        .parallax-background { transform: translateZ(-1px) scale(2); background-size: cover; background-position: center center; }
+        .content-layer { position: relative; transform: translateZ(0); background-color: #1a1a1a; z-index: 1; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.8s ease-out; }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <div class="parallax-container">
+        <!-- Header and Navigation -->
+        <header class="bg-black/80 pt-8">
+            <div class="container mx-auto text-center px-4 py-1">
+                <img src="{{ url_for('serve_asset', filename='logo.png') }}" alt="CMCL Logo" class="mx-auto h-28 sm:h-32 md:h-40">
+            </div>
+            <nav class="bg-gray-950/40 mt-8 py-4 backdrop-blur-md">
+                <ul class="flex justify-center space-x-8 sm:space-x-12 text-2xl font-semibold text-white-700">
+                    <li class="group">
+                        <a href="{{ url_for('home') }}" class="transition-all duration-300">Home</a>
+                        <div class="h-0.5 bg-transparent group-hover:bg-blue-500 transition-all duration-300"></div>
+                    </li>
+                    <li class="group">
+                        <a href="#" class="transition-all duration-300">Tournaments</a>
+                        <div class="h-0.5 bg-blue-500 transition-all duration-300"></div>
+                    </li>
+                    <li class="group">
+                        <a href="{{ url_for('teams') }}" class="transition-all duration-300">Teams</a>
+                        <div class="h-0.5 bg-transparent group-hover:bg-blue-500 transition-all duration-300"></div>
+                    </li>
+                    <li class="group">
+                        <a href="#" class="transition-all duration-300">News</a>
+                        <div class="h-0.5 bg-transparent group-hover:bg-blue-500 transition-all duration-300"></div>
+                    </li>
+                    <li class="group">
+                        <a href="#" class="transition-all duration-300">Media</a>
+                        <div class="h-0.5 bg-transparent group-hover:bg-blue-500 transition-all duration-300"></div>
+                    </li>
+                    <li class="group">
+                        <a href="#" class="transition-all duration-300">Sign Up / Login</a>
+                        <div class="h-0.5 bg-transparent group-hover:bg-red-500 transition-all duration-300"></div>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Parallax background and main content sections -->
+        <div class="parallax-layer parallax-background" style="background-image: url('{{ url_for('serve_asset', filename='mainbg.png') }}');"></div>
+
+        <main class="relative h-[20vh] sm:h-[30vh] md:h-[50vh] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-black opacity-30"></div>
+            <div class="text-center z-10 p-4 rounded-xl relative max-w-5xl mx-auto w-full">
+                <div class="absolute inset-0 bg-gray-900/50 backdrop-blur-sm rounded-xl" style="mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);"></div>
+                <div class="relative z-20 animate-fade-in">
+                    <h2 class="text-3xl sm:text-5xl md:text-7xl font-extrabold uppercase mt-2">
+                        <span class="text-blue-300">ALL TOURNAMENTS</span>
+                    </h2>
+                    <div class="text-xl sm:text-2xl md:text-3xl font-bold mt-4 tracking-widest text-white">
+                        Explore the battlefield and find the next challenge.
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="content-layer bg-gray-950 text-gray-300">
+            <section class="bg-gray-950 text-white font-sans">
+                <div class="bg-gray-900 shadow-lg">
+                    <div class="container mx-auto px-4 py-2 flex justify-between items-center">
+                        <div class="flex items-center space-x-4 flex-grow">
+                            <div class="relative w-80">
+                                <input type="text" placeholder="Search..." class="bg-gray-950 text-white text-sm rounded-full py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-gray-500 w-full">
+                                <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2 sm:space-x-4 text-sm font-semibold">
+                            <a href="#" class="px-4 py-2 rounded-full hover:bg-gray-700">Upcoming</a>
+                            <a href="#" class="bg-gray-800 text-white px-4 py-2 rounded-full">Upcoming</a>
+                            <a href="#" class="px-4 py-2 rounded-full hover:bg-gray-700">Past</a>
+                        </div>
+                        <div class="flex items-center space-x-4 ml-8">
+                            <div class="hidden sm:flex items-center space-x-2">
+                                <span class="text-gray-400">Game:</span>
+                                <select class="bg-gray-800 hover:bg-gray-700 text-sm text-white rounded-full px-2 py-1 focus:outline-none">
+                                    <option>All</option>
+                                </select>
+                            </div>
+                            <div class="hidden sm:flex items-center space-x-2">
+                                <span class="text-gray-400">Sort By:</span>
+                                <select class="bg-gray-800 hover:bg-gray-700 text-sm text-white rounded-full px-2 py-1 focus:outline-none">
+                                    <option>Date</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container mx-auto px-4 py-2 flex items-center space-x-4 border-t border-gray-700 mt-2">
+                        <div class="flex-grow">
+                            <a href="#" class="text-white border-b-2 border-white pb-2 font-semibold">All</a>
+                            <a href="#" class="text-gray-400 hover:text-white ml-6">Tournaments</a>
+                            <a href="#" class="text-gray-400 hover:text-white ml-6">Teams</a>
+                        </div>
+                        <div class="flex space-x-2">
+                            <span class="w-2 h-2 bg-gray-600 rounded-full"></span>
+                            <span class="w-2 h-2 bg-gray-600 rounded-full"></span>
+                            <span class="w-2 h-2 bg-gray-600 rounded-full"></span>
+                            <span class="w-2 h-2 bg-gray-600 rounded-full"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <main class="container mx-auto px-4 py-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                        {% for tournament in tournaments %}
+                        {% set status_class = {'OPEN': 'bg-green-500', 'LIVE NOW': 'bg-red-600', 'FINISHED': 'bg-gray-500'}[tournament.status] %}
+                        <div class="bg-[#1e1e1e] rounded-lg overflow-hidden shadow-lg relative group">
+                            <div class="relative">
+                                <img src="{{ tournament.image_url }}" alt="{{ tournament.title }}" class="w-full h-auto">
+                                <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+                                <span class="absolute top-4 right-4 text-white text-xs font-bold px-3 py-1 rounded-full {{ status_class }}">{{ tournament.status }}</span>
+                            </div>
+                            <div class="p-6">
+                                <div class="flex items-center mb-2">
+                                    {% if tournament.prize_pool == "No Prize" %}
+                                    <span class="text-green-400 text-2xl font-bold mr-2">{{ tournament.prize_pool }}</span>
+                                    {% else %}
+                                    <span class="text-yellow-400 text-2xl font-bold mr-2">{{ tournament.prize_pool }}</span>
+                                    {% endif %}
+                                </div>
+                                <h2 class="text-xl font-bold mb-2">{{ tournament.title }}</h2>
+                                <p class="text-gray-400 text-sm mb-4">{{ tournament.date.strftime('%b %d, %Y - %I:%M %p') }} {{ tournament.location }}</p>
+                                <div class="flex space-x-4">
+                                    <button class="flex-grow text-white font-bold py-3 rounded-md transition duration-300 ease-in-out {{ tournament.button_class }}">
+                                        {{ tournament.button_text }}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+
+                    </div>
+                </main>
+            </section>
+
+            <footer class="bg-gray-950 py-8">
+                <div class="container mx-auto text-center text-lg text-gray-400">
+                    &copy; 2025 CMCL. ALL RIGHTS RESERVED.
+                </div>
+            </footer>
+        </div>
+    </div>
+</body>
+</html>
